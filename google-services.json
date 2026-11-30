@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "907367126393",
+    "project_id": "tamiya-lawyers",
+    "storage_bucket": "tamiya-lawyers.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:907367126393:android:d7af414a278361109a0ba8",
+        "android_client_info": {
+          "package_name": "com.tamiyalawyers.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMj82tfzCacj61AbXs9vE86JpnWqsCi7I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
