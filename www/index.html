@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4a40">
+<title>محامين طامية الفيوم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --ink:#15302b; --muted:#5d6f6a; --line:#d9e1de;
+  --accent:#b07d1f; --accent-soft:#f5ead2; --brand:#1d4a40; --onbrand:#ffffff; --danger:#b3261e; --wa:#1f8f4e;
+  --display:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1715; --surface:#17221f; --ink:#e6eeeb; --muted:#9db0aa; --line:#2a3834;
+  --accent:#e0ad4c; --accent-soft:#3a2f17; --brand:#24584c; --danger:#f2867e; --wa:#3cbf74; color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--onbrand);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{padding-block:14px 12px;display:grid;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.brand>div{flex:1;min-width:0}
+h1{font-family:var(--display);font-size:1.3rem;margin:0;font-weight:800}
+.sub{font-size:.8rem;opacity:.85;margin:0}
+.hbtn{flex:none;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:.85rem;padding:7px 14px;cursor:pointer}
+.search{width:100%;border:0;border-radius:10px;padding:11px 14px;font:inherit;background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{font-size:.82rem;color:var(--muted);background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.count{font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.list{display:grid;gap:10px;padding-bottom:16px}
+.card{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:right;font:inherit;color:inherit;width:100%}
+.card.featured{border-color:var(--accent)}
+.avatar{position:relative;overflow:hidden;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--onbrand);font-family:var(--display);font-size:1.05rem;flex:none}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar.big{width:92px;height:92px;font-size:1.5rem;border:3px solid var(--surface)}
+.info{min-width:0;display:grid}
+.name{font-weight:600;font-size:1rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{font-size:.7rem;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px;font-weight:500}
+.badge.ex{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.meta{font-size:.83rem;color:var(--muted);overflow-wrap:anywhere}
+.grade{font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--muted);max-width:104px;text-align:center;line-height:1.4}
+.empty{text-align:center;color:var(--muted);padding:36px 12px}
+footer{padding-block:8px 28px;text-align:center;display:grid;gap:8px;justify-items:center}
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;padding:6px}
+.panel{background:var(--surface);border:1px dashed var(--accent);border-radius:12px;padding:12px;margin-bottom:12px;display:grid;gap:10px}
+.panel h2{font-family:var(--display);font-size:1rem;margin:0}
+.req{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.adminbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.adminbar .btn{flex:none;min-width:0;padding:6px 12px;font-size:.85rem}
+.scrim{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.45)}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);max-height:92vh;overflow-y:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet .wrap{padding-block:18px 0;display:grid;gap:12px}
+.sheet h2{font-family:var(--display);margin:0;font-size:1.2rem}
+.sheet h3{font-size:.9rem;margin:0;color:var(--muted);font-weight:600}
+.cover{position:relative;aspect-ratio:8/5;background:linear-gradient(135deg,var(--brand),var(--accent));border-radius:18px 18px 0 0;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+#detail .wrap{padding-top:0}
+.dHead{position:relative;display:flex;align-items:flex-end;gap:12px;margin-top:-46px}
+.dHead h2{padding-bottom:6px;min-width:0;overflow-wrap:anywhere}
+.rows{display:grid;gap:8px;margin:0}
+.rows div{display:grid;grid-template-columns:92px 1fr;gap:8px}
+.rows dt{color:var(--muted);font-size:.85rem}
+.rows dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.phone{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;user-select:all;font-weight:600}
+.gallery{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.gallery button{flex:none;width:68%;max-width:260px;aspect-ratio:4/3;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--bg)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;border:0;border-radius:10px;padding:11px;font:inherit;font-weight:600;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.btn.primary{background:var(--brand);color:var(--onbrand)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
+.btn:disabled{opacity:.55}
+form{display:grid;gap:10px}
+label{display:grid;gap:4px;font-size:.88rem;font-weight:500}
+input[type=text],input[type=tel],input[type=number],input[type=url],input[type=email],input[type=password],select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+legend{font-size:.88rem;font-weight:500;padding:0;margin-bottom:6px}
+.specBoxes{display:flex;flex-wrap:wrap;gap:6px}
+.specBoxes label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:400;font-size:.85rem}
+.specBoxes input{margin:0}
+.media{display:grid;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mediaRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.coverPrev{aspect-ratio:8/5;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--brand),var(--accent))}
+.coverPrev img{width:100%;height:100%;object-fit:cover;display:block}
+.fileBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;border:1px dashed var(--accent);color:var(--ink);background:var(--accent-soft);border-radius:10px;padding:8px 14px;font-weight:600;font-size:.85rem;width:max-content;max-width:100%}
+.fileBtn input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumb{position:relative;width:84px;height:64px;border-radius:8px;overflow:hidden;background:var(--bg)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1}
+.hint{font-size:.8rem;color:var(--muted);margin:0}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.85rem}
+.check input{margin-top:5px}
+.formMsg{font-size:.85rem;margin:0;min-height:1.2em}
+.formMsg.err{color:var(--danger)}
+.lightbox{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:16px}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#b07d1f"/><path d="M17 8v17M11 25h12M9 13h16M9 13l-3 7h6zM25 13l-3 7h6z" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+      <div><h1>محامين طامية الفيوم</h1><p class="sub">دليل محامين مركز طامية، محافظة الفيوم</p></div>
+      <button class="hbtn" id="regOpen" type="button">سجّل كمحامي</button>
+    </div>
+    <input id="q" class="search" type="search" placeholder="ابحث باسم المحامي أو المنطقة…" aria-label="بحث">
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="التخصص"></div>
+  <div class="adminbar" id="adminBar" hidden>
+    <span>داخل كصاحب الدليل</span>
+    <button class="btn ghost" id="seedBtn" type="button" hidden>انقل المحامين من النسخة القديمة</button>
+    <button class="btn ghost" id="logoutBtn" type="button">خروج</button>
+  </div>
+  <p class="status" id="status">جاري تحميل المحامين…</p>
+  <section class="panel" id="ownerPanel" hidden>
+    <h2 id="reqTitle">طلبات التسجيل</h2>
+    <div id="reqList"></div>
+  </section>
+  <p class="count" id="count"></p>
+  <div class="list" id="list"></div>
+  <footer>
+    <button class="link" id="shareBtn" type="button">انسخ لينك تنزيل التطبيق</button>
+    <button class="link" id="loginOpen" type="button">دخول صاحب الدليل</button>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="cover" id="dCover"></div>
+  <div class="wrap">
+    <div class="dHead"><span class="avatar big" id="dAvatar"></span><h2 id="dName"></h2></div>
+    <dl class="rows" id="dRows"></dl>
+    <div class="actions">
+      <a class="btn primary" id="callBtn">اتصل</a>
+      <a class="btn wa" id="waBtn" target="_blank" rel="noopener">واتساب</a>
+    </div>
+    <a class="btn ghost" id="mapBtn" target="_blank" rel="noopener" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+      افتح المكتب على الخريطة
+    </a>
+    <div id="dOfficeWrap" hidden><h3>صور المكتب</h3><div class="gallery" id="dOffice"></div></div>
+    <div class="actions">
+      <button class="btn ghost" id="copyBtn" type="button">انسخ الرقم</button>
+      <button class="btn ghost" data-close type="button">إغلاق</button>
+    </div>
+    <div class="actions" id="ownerActions" hidden>
+      <button class="btn ghost" id="editBtn" type="button">تعديل البيانات</button>
+      <button class="btn ghost" id="featBtn" type="button"></button>
+      <button class="btn danger" id="delBtn" type="button">احذف من الدليل</button>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="reg" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="wrap">
+    <h2 id="regTitle">سجّل بياناتك في الدليل</h2>
+    <form id="regForm" novalidate>
+      <div class="media" id="mediaFields" hidden>
+        <div class="mediaRow">
+          <span class="avatar big" id="pPhoto"></span>
+          <label class="fileBtn">الصورة الشخصية<input id="fPhoto" type="file" accept="image/*"></label>
+        </div>
+        <div class="coverPrev" id="pCover"></div>
+        <label class="fileBtn">صورة الغلاف<input id="fCover" type="file" accept="image/*"></label>
+        <p class="hint">الغلاف بيتظبط لوحده على مقاس الكارت، واللي فوق ده هو شكله بالظبط.</p>
+        <div class="thumbs" id="pOffice"></div>
+        <label class="fileBtn">أضف صور للمكتب<input id="fOffice" type="file" accept="image/*" multiple></label>
+        <p class="hint" id="upMsg" role="status"></p>
+      </div>
+      <p class="hint" id="noMedia" hidden>الصورة الشخصية والغلاف وصور المكتب بيضيفها صاحب الدليل بعد قبول طلبك.</p>
+      <label>الاسم بالكامل<input id="fName" type="text" required maxlength="80"></label>
+      <fieldset><legend>التخصص (اختار واحد أو أكتر)</legend><div id="fSpecs" class="specBoxes"></div></fieldset>
+      <label>درجة القيد<select id="fGrade" required>
+        <option>مقيد أمام الابتدائي</option><option>مقيد أمام الاستئناف</option><option>مقيد أمام النقض</option>
+      </select></label>
+      <label>سنين الخبرة<input id="fYears" type="number" min="0" max="70" inputmode="numeric"></label>
+      <label>عنوان المكتب<input id="fAddr" type="text" required maxlength="160" placeholder="مثال: شارع المحكمة، طامية"></label>
+      <label>رابط لوكيشن المكتب (اختياري)<input id="fMap" type="url" placeholder="https://maps.app.goo.gl/..." dir="ltr"></label>
+      <p class="hint">افتح جوجل ماب، دوس على مكان المكتب، اختار "مشاركة" وانسخ اللينك هنا.</p>
+      <label>رقم الموبايل<input id="fPhone" type="tel" required inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+      <label>رقم تاني (اختياري)<input id="fPhone2" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+      <label class="check"><input id="fConsent" type="checkbox" required>أوافق على نشر اسمي ورقمي وعنوان مكتبي وصوري في دليل محامين طامية الفيوم.</label>
+      <p class="formMsg" id="formMsg" role="status"></p>
+      <div class="actions">
+        <button class="btn primary" id="submitBtn" type="submit">ابعت</button>
+        <button class="btn ghost" data-close type="button">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sheet" id="login" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="wrap">
+    <h2 id="loginTitle">دخول صاحب الدليل</h2>
+    <form id="loginForm" novalidate>
+      <label>الإيميل<input id="lEmail" type="email" autocomplete="username" dir="ltr" required></label>
+      <label>الباسورد<input id="lPass" type="password" autocomplete="current-password" dir="ltr" required></label>
+      <p class="formMsg" id="loginMsg" role="status"></p>
+      <div class="actions">
+        <button class="btn primary" id="loginBtn" type="submit">دخول</button>
+        <button class="btn ghost" data-close type="button">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden><img id="lbImg" alt="صورة المكتب"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
