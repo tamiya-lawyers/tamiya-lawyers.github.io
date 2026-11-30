@@ -34,7 +34,7 @@ jobs:
           cp www/app.html site/index.html
           echo "{\"version\":\"${{ github.run_number }}\",\"sha\":\"${{ github.sha }}\"}" > site/version.json
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
       - id: deployment
