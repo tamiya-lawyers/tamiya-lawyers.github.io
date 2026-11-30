@@ -7,7 +7,7 @@ import {
   initializeAuth, indexedDBLocalPersistence, browserLocalPersistence,
   onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "firebase/auth";
-import { firebaseConfig, ADMIN_UID, DOWNLOAD_URL } from "./firebase-config.js";
+import { firebaseConfig, ADMIN_EMAILS, DOWNLOAD_URL } from "./firebase-config.js";
 import { SEED } from "./seed.js";
 
 const SPECS = ["جنائي","أحوال شخصية","مدني","قضايا عسكرية","عمالي","إداري وتعويضات","عقود وتوثيق"];
@@ -340,7 +340,7 @@ onSnapshot(collection(db, "lawyers"), snap => {
   render();
 });
 onAuthStateChanged(auth, user => {
-  admin = !!user && user.uid === ADMIN_UID;
+  admin = !!user && ADMIN_EMAILS.includes(String(user.email || "").toLowerCase());
   if (unsubReq) { unsubReq(); unsubReq = null; }
   requests = [];
   if (admin) {

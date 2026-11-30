@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.uid == "ADMIN_UID_HERE";
+      return request.auth != null && request.auth.token.email in ["hassan.marof5555@gmail.com", "hassan.marof55@gmail.com"];
     }
     function shortStr(v, n) { return v is string && v.size() <= n; }
 
