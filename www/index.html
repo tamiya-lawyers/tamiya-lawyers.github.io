@@ -25,7 +25,7 @@ p{margin:0;opacity:.8;font-size:14px}
   var t = setTimeout(function () { go("app.html"); }, 5000);
   try {
     fetch(LIVE + "version.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { clearTimeout(t); go(r.ok ? LIVE : "app.html"); })
+      .then(function (r) { clearTimeout(t); go(r.ok ? LIVE + "?v=__APP_VERSION__" : "app.html"); })
       .catch(function () { clearTimeout(t); go("app.html"); });
   } catch (e) { clearTimeout(t); go("app.html"); }
 })();

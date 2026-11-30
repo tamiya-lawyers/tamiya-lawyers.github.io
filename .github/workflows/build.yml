@@ -7,7 +7,6 @@ on:
       - "assets/**"
       - "capacitor.config.json"
       - "package.json"
-      - "www/index.html"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -58,7 +57,7 @@ jobs:
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
           REPO="${GITHUB_REPOSITORY#*/}"
-          sed -i "s#__LIVE_URL__#https://$OWNER.github.io/$REPO/#" www/index.html
+          sed -i "s#__LIVE_URL__#https://$OWNER.github.io/$REPO/#; s#__APP_VERSION__#${{ github.run_number }}#" www/index.html
           node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("capacitor.config.json"));c.server=c.server||{};c.server.allowNavigation=[process.argv[1]];fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2))' "$OWNER.github.io"
           grep -o 'https://[^"]*' www/index.html | head -1
 
