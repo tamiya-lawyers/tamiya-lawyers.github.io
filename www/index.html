@@ -67,8 +67,9 @@ footer{padding-block:8px 28px;text-align:center;display:grid;gap:8px;justify-ite
 .cover{position:relative;aspect-ratio:8/5;background:linear-gradient(135deg,var(--brand),var(--accent));border-radius:18px 18px 0 0;overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 #detail .wrap{padding-top:0}
-.dHead{position:relative;display:flex;align-items:flex-end;gap:12px;margin-top:-46px}
-.dHead h2{padding-bottom:6px;min-width:0;overflow-wrap:anywhere}
+.dHead{position:relative;display:flex;align-items:flex-start;gap:12px}
+.dHead .avatar{margin-top:-46px}
+.dHead h2{padding-top:12px;min-width:0;flex:1;overflow-wrap:anywhere;line-height:1.5}
 .rows{display:grid;gap:8px;margin:0}
 .rows div{display:grid;grid-template-columns:92px 1fr;gap:8px}
 .rows dt{color:var(--muted);font-size:.85rem}
