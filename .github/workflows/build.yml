@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   build:
@@ -97,3 +98,8 @@ jobs:
           name: محامين طامية الفيوم – نسخة ${{ github.run_number }}
           make_latest: "true"
           files: tamiya-lawyers.apk
+
+      - name: Put the new APK on the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY" --ref main
