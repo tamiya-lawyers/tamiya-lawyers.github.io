@@ -1,7 +1,11 @@
 {
   "appId": "com.tamiyalawyers.app",
-  "appName": "محامين طامية",
+  "appName": "محامين طامية الفيوم",
   "webDir": "www",
-  "android": { "allowMixedContent": false },
-  "server": { "androidScheme": "https" }
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
 }
