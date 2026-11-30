@@ -3,6 +3,9 @@ name: Update app online
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["Build APK"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -26,13 +29,24 @@ jobs:
         with:
           node-version: 20
       - name: Build site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          chmod +x scripts/site-url.sh
+          SITE=$(scripts/site-url.sh)
+          sed -i "s#__SITE_URL__#$SITE#" src/site.js
           npm install --no-audit --no-fund
           npm run build
           mkdir -p site
-          cp www/app.js www/hero.jpg site/
+          cp www/app.js www/hero.jpg www/privacy.html site/
           cp www/app.html site/index.html
           echo "{\"version\":\"${{ github.run_number }}\",\"sha\":\"${{ github.sha }}\"}" > site/version.json
+          TAG=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName 2>/dev/null || true)
+          if [ -n "$TAG" ]; then
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p tamiya-lawyers.apk -O site/app.apk
+            echo "{\"version\":${TAG##*.}}" > site/apk.json
+          fi
+          ls -la site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

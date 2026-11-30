@@ -193,6 +193,7 @@ textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radi
 
   <footer>
     <button class="link" id="shareBtn" type="button">انسخ لينك تنزيل التطبيق</button>
+    <a class="link" href="privacy.html">سياسة الخصوصية</a>
     <button class="link" id="loginOpen" type="button">دخول صاحب الدليل</button>
   </footer>
 </main>
@@ -332,27 +333,23 @@ textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radi
 // لو فيه نسخة APK أحدث من اللي متسطّبة (أيقونة أو اسم جديد)، يظهر زرار تحديث
 (function () {
   try {
-    var host = location.hostname;
-    if (!/\.github\.io$/.test(host)) return;
+    if (!/\.github\.io$/.test(location.hostname)) return;
     var params = new URLSearchParams(location.search);
     var inApp = params.has("v") || /^https:\/\/localhost/.test(document.referrer || "");
     if (!inApp) return;
     var installed = parseInt(params.get("v") || "5", 10) || 5;
-    var owner = host.split(".")[0];
-    var repo = location.pathname.split("/").filter(Boolean)[0];
-    if (!repo) return;
-    fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest", { cache: "no-store" })
+    var base = location.href.split(/[?#]/)[0].replace(/[^/]*$/, "");
+    fetch(base + "apk.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (rel) {
-        if (!rel) return;
-        var m = /(\d+)$/.exec(rel.tag_name || "");
-        var latest = m ? parseInt(m[1], 10) : 0;
+      .then(function (info) {
+        if (!info) return;
+        var latest = parseInt(info.version, 10) || 0;
         if (latest <= installed) return;
         var skipped = null;
         try { skipped = localStorage.getItem("skipUpdate"); } catch (e) {}
         if (skipped === String(latest)) return;
         var link = document.getElementById("updateLink");
-        link.href = "https://github.com/" + owner + "/" + repo + "/releases/latest/download/tamiya-lawyers.apk";
+        link.href = base + "app.apk";
         document.getElementById("updateBar").hidden = false;
         document.getElementById("updateLater").onclick = function () {
           document.getElementById("updateBar").hidden = true;

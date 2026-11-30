@@ -11,5 +11,3 @@ export const firebaseConfig = {
 // إيميلات صاحب الدليل (لازم تطابق firestore.rules)
 export const ADMIN_EMAILS = ["hassan.marof5555@gmail.com", "hassan.marof55@gmail.com"];
 
-// لينك تنزيل التطبيق
-export const DOWNLOAD_URL = "https://github.com/hassanmarof55-sudo/tamiya-lawyers/releases/latest/download/tamiya-lawyers.apk";

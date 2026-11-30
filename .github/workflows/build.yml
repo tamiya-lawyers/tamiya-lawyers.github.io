@@ -8,6 +8,7 @@ on:
       - "capacitor.config.json"
       - "package.json"
       - "google-services.json"
+      - "www/index.html"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -51,14 +52,17 @@ jobs:
 
       - name: Install and bundle
         run: |
+          chmod +x scripts/site-url.sh
+          SITE=$(scripts/site-url.sh)
+          sed -i "s#__SITE_URL__#$SITE#" src/site.js
           npm install --no-audit --no-fund
           npm run build
 
       - name: Point the app at the live version
         run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
-          REPO="${GITHUB_REPOSITORY#*/}"
-          sed -i "s#__LIVE_URL__#https://$OWNER.github.io/$REPO/#; s#__APP_VERSION__#${{ github.run_number }}#" www/index.html
+          SITE=$(scripts/site-url.sh)
+          sed -i "s#__LIVE_URL__#$SITE#; s#__APP_VERSION__#${{ github.run_number }}#" www/index.html
           node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("capacitor.config.json"));c.server=c.server||{};c.server.allowNavigation=[process.argv[1]];fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2))' "$OWNER.github.io"
           grep -o 'https://[^"]*' www/index.html | head -1
 

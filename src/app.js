@@ -7,7 +7,8 @@ import {
   initializeAuth, indexedDBLocalPersistence, browserLocalPersistence,
   onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "firebase/auth";
-import { firebaseConfig, ADMIN_EMAILS, DOWNLOAD_URL } from "./firebase-config.js";
+import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
+import { DOWNLOAD_URL } from "./site.js";
 import { SEED } from "./seed.js";
 
 const SPECS = ["جنائي","أحوال شخصية","مدني","قضايا عسكرية","عمالي","إداري وتعويضات","عقود وتوثيق"];
