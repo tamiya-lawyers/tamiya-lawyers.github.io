@@ -23,16 +23,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Restore signing key
+      - name: Signing key
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASS" ]; then
-            echo "::error::Add KEYSTORE_B64 and KEYSTORE_PASS in Settings > Secrets and variables > Actions."
+          if [ -z "$KEYSTORE_PASS" ]; then
+            echo "::error::Add the KEYSTORE_PASS secret in Settings > Secrets and variables > Actions."
             exit 1
           fi
-          echo "$KEYSTORE_B64" | tr -d ' \n\r' | base64 -d > $RUNNER_TEMP/release.jks
+          KS=$RUNNER_TEMP/release.jks
+          if gh release download signing -R "$GITHUB_REPOSITORY" -p signing.enc -D "$RUNNER_TEMP"; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$RUNNER_TEMP/signing.enc" -out "$KS" -pass env:KEYSTORE_PASS
+          else
+            keytool -genkeypair -keystore "$KS" -alias tamiya -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KEYSTORE_PASS" -keypass "$KEYSTORE_PASS" -dname "CN=Tamiya Lawyers, O=Tamiya Lawyers, C=EG"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$KS" -out "$RUNNER_TEMP/signing.enc" -pass env:KEYSTORE_PASS
+            gh release create signing "$RUNNER_TEMP/signing.enc" -R "$GITHUB_REPOSITORY" --prerelease \
+              --title "Signing key (encrypted)" --notes "Encrypted app signing key used by the build. Do not delete."
+          fi
 
       - name: Install and bundle
         run: |
