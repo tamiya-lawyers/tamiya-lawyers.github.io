@@ -3,6 +3,12 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths:
+      - "assets/**"
+      - "capacitor.config.json"
+      - "package.json"
+      - "www/index.html"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 permissions:
@@ -47,6 +53,14 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm run build
+
+      - name: Point the app at the live version
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          sed -i "s#__LIVE_URL__#https://$OWNER.github.io/$REPO/#" www/index.html
+          node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync("capacitor.config.json"));c.server=c.server||{};c.server.allowNavigation=[process.argv[1]];fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2))' "$OWNER.github.io"
+          grep -o 'https://[^"]*' www/index.html | head -1
 
       - name: Create Android project
         run: |
