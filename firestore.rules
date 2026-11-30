@@ -5,22 +5,30 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email in ["hassan.marof5555@gmail.com", "hassan.marof55@gmail.com"];
     }
     function shortStr(v, n) { return v is string && v.size() <= n; }
-
-    match /lawyers/{id} {
-      allow read: if true;
-      allow write: if isAdmin();
+    function stepOk(f) {
+      return request.resource.data.get(f, 0) == resource.data.get(f, 0)
+          || request.resource.data.get(f, 0) == resource.data.get(f, 0) + 1;
     }
-    match /images/{id} {
-      allow read: if true;
-      allow write: if isAdmin();
+    match /lawyers/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /images/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /tips/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /places/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /ads/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /stats/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['views','calls','wa','shares','consults'])
+        && request.resource.data.values().hasOnly([1]);
+      allow update: if request.resource.data.keys().hasOnly(['views','calls','wa','shares','consults'])
+        && stepOk('views') && stepOk('calls') && stepOk('wa') && stepOk('shares') && stepOk('consults');
     }
     match /requests/{id} {
       allow read, update, delete: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['name','spec','grade','years','addr','phone','phone2','mapUrl','sentAt'])
+      allow create: if request.resource.data.keys().hasOnly(['name','spec','grade','years','addr','area','phone','phone2','mapUrl','sentAt'])
         && shortStr(request.resource.data.name, 80) && request.resource.data.name.size() > 1
         && shortStr(request.resource.data.spec, 200)
         && shortStr(request.resource.data.grade, 80)
         && shortStr(request.resource.data.addr, 160)
+        && shortStr(request.resource.data.get('area', ''), 40)
         && request.resource.data.phone is string && request.resource.data.phone.matches('^01[0125][0-9]{8}$')
         && shortStr(request.resource.data.phone2, 11)
         && shortStr(request.resource.data.mapUrl, 300);

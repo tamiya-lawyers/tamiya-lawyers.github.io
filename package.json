@@ -8,7 +8,8 @@
   "dependencies": {
     "@capacitor/android": "6.1.2",
     "@capacitor/core": "6.1.2",
-    "firebase": "10.12.2"
+    "firebase": "10.12.2",
+    "@capacitor-firebase/messaging": "6.3.1"
   },
   "devDependencies": {
     "@capacitor/assets": "3.0.5",

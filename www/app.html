@@ -113,6 +113,24 @@ legend{font-size:.88rem;font-weight:500;padding:0;margin-bottom:6px}
 .check input{margin-top:5px}
 .formMsg{font-size:.85rem;margin:0;min-height:1.2em}
 .formMsg.err{color:var(--danger)}
+.tabs{position:sticky;top:var(--hdr,0px);z-index:4;display:flex;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);padding:12px 6px;border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.chips.areas{padding-top:0}
+.chips.areas .chip{font-size:.8rem;padding:4px 12px}
+.stats{display:flex;flex-wrap:wrap;gap:6px}
+.stats span{font-size:.78rem;background:var(--accent-soft);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
+.item h3{margin:0;font-size:1rem;font-family:var(--display)}
+.item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .kind{font-size:.75rem;color:var(--accent);font-weight:600}
+.item .actions .btn{min-width:0;flex:none;padding:7px 14px;font-size:.85rem}
+.ad{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px;padding:10px;color:inherit;text-decoration:none}
+.ad img{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--surface)}
+.ad .tag{font-size:.7rem;color:var(--muted)}
+.ad strong{display:block}
+textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:110px;resize:vertical}
+.addBtn{margin-bottom:12px;width:100%}
 .lightbox{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:16px}
 .lightbox img{max-width:100%;max-height:100%;border-radius:8px}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
@@ -132,25 +150,47 @@ legend{font-size:.88rem;font-weight:500;padding:0;margin-bottom:6px}
 
 <div class="hero"><img src="hero.jpg" alt="محامين طامية الفيوم – دليلك القانوني الموثوق في مركز طامية، الفيوم"></div>
 
+<nav class="tabs" role="tablist" aria-label="أقسام التطبيق">
+  <button type="button" role="tab" data-tab="lawyers" aria-selected="true">المحامين</button>
+  <button type="button" role="tab" data-tab="tips" aria-selected="false">نصايح قانونية</button>
+  <button type="button" role="tab" data-tab="places" aria-selected="false">جهات مهمة</button>
+</nav>
+
 <main class="wrap">
   <div class="update" id="updateBar" hidden>
     <span>فيه نسخة جديدة من التطبيق.</span>
     <a class="btn primary" id="updateLink" target="_blank" rel="noopener">حدّث دلوقتي</a>
     <button class="link" id="updateLater" type="button">بعدين</button>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="التخصص"></div>
   <div class="adminbar" id="adminBar" hidden>
     <span>داخل كصاحب الدليل</span>
+    <button class="btn ghost" id="adsBtn" type="button">الإعلانات</button>
     <button class="btn ghost" id="seedBtn" type="button" hidden>انقل المحامين من النسخة القديمة</button>
     <button class="btn ghost" id="logoutBtn" type="button">خروج</button>
   </div>
-  <p class="status" id="status">جاري تحميل المحامين…</p>
-  <section class="panel" id="ownerPanel" hidden>
-    <h2 id="reqTitle">طلبات التسجيل</h2>
-    <div id="reqList"></div>
+
+  <section id="tab-lawyers">
+    <div class="chips" id="chips" role="group" aria-label="التخصص"></div>
+    <div class="chips areas" id="areas" role="group" aria-label="المنطقة" hidden></div>
+    <p class="status" id="status">جاري تحميل المحامين…</p>
+    <section class="panel" id="ownerPanel" hidden>
+      <h2 id="reqTitle">طلبات التسجيل</h2>
+      <div id="reqList"></div>
+    </section>
+    <p class="count" id="count"></p>
+    <div class="list" id="list"></div>
   </section>
-  <p class="count" id="count"></p>
-  <div class="list" id="list"></div>
+
+  <section id="tab-tips" hidden>
+    <button class="btn ghost addBtn" type="button" data-add="tips" hidden>+ أضف نصيحة</button>
+    <div class="list" id="tipsList" style="padding-top:12px"></div>
+  </section>
+
+  <section id="tab-places" hidden>
+    <button class="btn ghost addBtn" type="button" data-add="places" hidden>+ أضف جهة</button>
+    <div class="list" id="placesList" style="padding-top:12px"></div>
+  </section>
+
   <footer>
     <button class="link" id="shareBtn" type="button">انسخ لينك تنزيل التطبيق</button>
     <button class="link" id="loginOpen" type="button">دخول صاحب الدليل</button>
@@ -163,10 +203,15 @@ legend{font-size:.88rem;font-weight:500;padding:0;margin-bottom:6px}
   <div class="cover" id="dCover"></div>
   <div class="wrap">
     <div class="dHead"><span class="avatar big" id="dAvatar"></span><h2 id="dName"></h2></div>
+    <div class="stats" id="dStats" hidden></div>
     <dl class="rows" id="dRows"></dl>
     <div class="actions">
       <a class="btn primary" id="callBtn">اتصل</a>
       <a class="btn wa" id="waBtn" target="_blank" rel="noopener">واتساب</a>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="consultBtn" type="button">اطلب استشارة</button>
+      <a class="btn ghost" id="shareLawyerBtn" target="_blank" rel="noopener">شارك المحامي</a>
     </div>
     <a class="btn ghost" id="mapBtn" target="_blank" rel="noopener" hidden>
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
@@ -208,6 +253,8 @@ legend{font-size:.88rem;font-weight:500;padding:0;margin-bottom:6px}
         <option>مقيد أمام الابتدائي</option><option>مقيد أمام الاستئناف</option><option>مقيد أمام النقض</option>
       </select></label>
       <label>سنين الخبرة<input id="fYears" type="number" min="0" max="70" inputmode="numeric"></label>
+      <label>المنطقة أو القرية<input id="fArea" type="text" maxlength="40" list="areaList" placeholder="مثال: طامية، سرسنا، فانوس"></label>
+      <datalist id="areaList"></datalist>
       <label>عنوان المكتب<input id="fAddr" type="text" required maxlength="160" placeholder="مثال: شارع المحكمة، طامية"></label>
       <label>رابط لوكيشن المكتب (اختياري)<input id="fMap" type="url" placeholder="https://maps.app.goo.gl/..." dir="ltr"></label>
       <p class="hint">افتح جوجل ماب، دوس على مكان المكتب، اختار "مشاركة" وانسخ اللينك هنا.</p>
@@ -235,6 +282,47 @@ legend{font-size:.88rem;font-weight:500;padding:0;margin-bottom:6px}
         <button class="btn ghost" data-close type="button">إلغاء</button>
       </div>
     </form>
+  </div>
+</section>
+
+<section class="sheet" id="consult" hidden role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+  <div class="wrap">
+    <h2 id="consultTitle">اطلب استشارة</h2>
+    <p class="hint" id="consultTo"></p>
+    <form id="consultForm" novalidate>
+      <label>اسمك<input id="cName" type="text" maxlength="60" autocomplete="name"></label>
+      <label>اكتب مشكلتك باختصار<textarea id="cText" maxlength="800" required placeholder="مثال: عندي مشكلة في عقد إيجار شقة والمالك عايز يطلّعني…"></textarea></label>
+      <p class="hint">هتتبعت للمحامي رسالة واتساب جاهزة، وانت تدوس إرسال من الواتساب.</p>
+      <p class="formMsg err" id="consultMsg" role="status"></p>
+      <div class="actions">
+        <button class="btn wa" type="submit">ابعت على واتساب</button>
+        <button class="btn ghost" data-close type="button">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sheet" id="item" hidden role="dialog" aria-modal="true" aria-labelledby="itemTitle">
+  <div class="wrap">
+    <h2 id="itemTitle"></h2>
+    <form id="itemForm" novalidate>
+      <div id="itemFields" style="display:grid;gap:10px"></div>
+      <p class="formMsg" id="itemMsg" role="status"></p>
+      <div class="actions">
+        <button class="btn primary" id="itemSave" type="submit">احفظ</button>
+        <button class="btn ghost" data-close type="button">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="sheet" id="adsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="adsTitle">
+  <div class="wrap">
+    <h2 id="adsTitle">الإعلانات</h2>
+    <p class="hint">الإعلان الظاهر بيطلع وسط قايمة المحامين. لو فيه أكتر من واحد، بيتبدّلوا.</p>
+    <button class="btn primary" type="button" data-add="ads">+ أضف إعلان</button>
+    <div class="list" id="adsAdmin"></div>
+    <button class="btn ghost" data-close type="button">إغلاق</button>
   </div>
 </section>
 

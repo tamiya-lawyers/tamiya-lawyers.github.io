@@ -17,17 +17,39 @@ p{margin:0;opacity:.8;font-size:14px}
 <div class="box"><div><div class="dot"></div><p>جاري فتح الدليل…</p></div></div>
 <script>
 // بيفتح آخر نسخة من التطبيق أونلاين، ولو مفيش نت يفتح النسخة اللي جوه التطبيق
+// قبلها بيشترك في إشعارات التطبيق (موضوع "all") لو الشخص وافق
 (function () {
   var LIVE = "__LIVE_URL__";
   var done = false;
   function go(url) { if (done) return; done = true; location.replace(url); }
-  if (LIVE.indexOf("https://") !== 0) { go("app.html"); return; }
-  var t = setTimeout(function () { go("app.html"); }, 5000);
-  try {
-    fetch(LIVE + "version.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { clearTimeout(t); go(r.ok ? LIVE + "?v=__APP_VERSION__" : "app.html"); })
-      .catch(function () { clearTimeout(t); go("app.html"); });
-  } catch (e) { clearTimeout(t); go("app.html"); }
+
+  function setupPush() {
+    return new Promise(function (resolve) {
+      var finished = false;
+      function end() { if (!finished) { finished = true; resolve(); } }
+      try {
+        var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseMessaging;
+        if (!P) return end();
+        var guard = setTimeout(end, 30000);
+        P.checkPermissions()
+          .then(function (s) { return s.receive === "granted" ? s : P.requestPermissions(); })
+          .then(function (s) { if (s && s.receive === "granted") return P.subscribeToTopic({ topic: "all" }); })
+          .then(function () { clearTimeout(guard); end(); }, function () { clearTimeout(guard); end(); });
+      } catch (e) { end(); }
+    });
+  }
+
+  function open() {
+    if (LIVE.indexOf("https://") !== 0) { go("app.html"); return; }
+    var t = setTimeout(function () { go("app.html"); }, 5000);
+    try {
+      fetch(LIVE + "version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { clearTimeout(t); go(r.ok ? LIVE + "?v=__APP_VERSION__" : "app.html"); })
+        .catch(function () { clearTimeout(t); go("app.html"); });
+    } catch (e) { clearTimeout(t); go("app.html"); }
+  }
+
+  setupPush().then(open);
 })();
 </script>
 </body>
